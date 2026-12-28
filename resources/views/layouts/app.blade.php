@@ -9,13 +9,23 @@
 </head>
 <body class="bg-light">
 
+    
     <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
         <div class="container">
             <a class="navbar-brand" href="{{ url('/') }}">
                 Perpustakaan
             </a>
+
+            <form action="{{ route('logout') }}" method="POST">
+                @csrf
+
+                <button type="submit" class="btn btn-light btn-sm">
+                    Logout
+                </button>
+            </form>
         </div>
     </nav>
+
 
     <main class="container py-4">
         @yield('content')
