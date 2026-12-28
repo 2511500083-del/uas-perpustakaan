@@ -12,17 +12,34 @@
     
     <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
         <div class="container">
-            <a class="navbar-brand" href="{{ url('/') }}">
+            <a class="navbar-brand" href="{{ route('buku.index') }}">
                 Perpustakaan
             </a>
 
-            <form action="{{ route('logout') }}" method="POST">
-                @csrf
+            @auth
+                <div class="d-flex align-items-center gap-3">
+                    <a href="{{ route('buku.index') }}"
+                    class="nav-link text-white">
+                        Daftar Buku
+                    </a>
 
-                <button type="submit" class="btn btn-light btn-sm">
-                    Logout
-                </button>
-            </form>
+                    <a href="{{ route('buku.create') }}"
+                    class="nav-link text-white">
+                        Tambah Buku
+                    </a>
+
+                    <span class="text-white">
+                        {{ auth()->user()->name }}
+                    </span>
+
+                    <form action="{{ route('logout') }}" method="POST">
+                        @csrf
+                        <button type="submit" class="btn btn-light btn-sm">
+                            Logout
+                        </button>
+                    </form>
+                </div>
+            @endauth
         </div>
     </nav>
 

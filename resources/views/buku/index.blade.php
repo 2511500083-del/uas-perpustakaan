@@ -12,27 +12,33 @@
     </a>
 </div>
 
-@if(session('success'))
-    <div class="alert alert-success">
+@if (session('success'))
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
         {{ session('success') }}
+
+        <button type="button" class="btn-close"
+            data-bs-dismiss="alert" aria-label="Close">
+        </button>
     </div>
 @endif
 
+
 <form action="{{ route('buku.index') }}" method="GET" class="mb-3">
     <div class="input-group">
-        <input
-            type="text"
-            name="search"
-            class="form-control"
-            placeholder="Cari kode atau judul buku..."
-            value="{{ request('search') }}"
-        >
+        <input type="text" name="search" class="form-control"
+            placeholder="Cari kode buku atau judul..."
+            value="{{ request('search') }}">
 
-        <button type="submit" class="btn btn-secondary">
+        <button type="submit" class="btn btn-primary">
             Cari
         </button>
+
+        <a href="{{ route('buku.index') }}" class="btn btn-secondary">
+            Reset
+        </a>
     </div>
 </form>
+
 
 <div class="card">
     <div class="card-body table-responsive">

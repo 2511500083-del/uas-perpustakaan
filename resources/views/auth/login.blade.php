@@ -15,7 +15,7 @@
 
                 <div class="card shadow">
                     <div class="card-header bg-primary text-white text-center">
-                        <h4 class="mb-0">Login Admin</h4>
+                        <h4 class="mb-0">Login Perpustakaan</h4>
                     </div>
 
                     <div class="card-body p-4">
